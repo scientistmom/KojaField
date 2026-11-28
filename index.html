@@ -4,29 +4,32 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta name="theme-color" content="#f6f4ed" />
-    <title>KojaField · Your gardens</title>
-    <meta
-      name="description"
-      content="A field of maths gardens. Choose first, second or third grade."
-    />
-    <link rel="icon" href="assets-mark.svg" />
-    <link rel="stylesheet" href="css/styles.css?v=kojafield-20261120-release" />
-    <link rel="stylesheet" href="css/gardens.css?v=kojafield-20261120-release" />
-    <link rel="stylesheet" href="css/garden-wallet.css?v=kojafield-20261120-release" />
-    <link rel="stylesheet" href="css/garden-room.css?v=kojafield-20261120-release" />
-    <link rel="stylesheet" href="css/garden-house.css?v=kojafield-20261120-release" />
+    <title data-title-hu="KojaMező · A kertjeid">KojaField · Your gardens</title>
+    <style>
+      html[data-game-starting] body > :is(.skip-link, .site-header, #main) {
+        visibility: hidden;
+      }
+    </style>
     <script data-game-loader>
       (function () {
         'use strict';
+        const page = document.documentElement;
+        let hungarian = false;
+        try {
+          hungarian = localStorage.getItem('kojagarden.language') === 'hu';
+        } catch {}
+        page.lang = hungarian ? 'hu' : 'en';
+        page.dataset.gameStarting = '';
+        const title = document.querySelector('title');
+        if (hungarian && title?.dataset.titleHu) {
+          title.dataset.startupTitle = title.textContent;
+          title.textContent = title.dataset.titleHu;
+        }
         function boot() {
           const sources = [...document.querySelectorAll('script[data-game-src]')].map(
               (node) => node.dataset.gameSrc,
             ),
             main = document.getElementById('main');
-          let hungarian = false;
-          try {
-            hungarian = localStorage.getItem('kojagarden.language') === 'hu';
-          } catch {}
           const copy = hungarian
               ? {
                   loading: 'Készül a kerted…',
@@ -63,6 +66,8 @@
             main.setAttribute('aria-busy', 'true');
           } else document.body.prepend(notice);
           let next = 0,
+            retrySerial = 0,
+            retryCurrent = false,
             running = false,
             runtimeFailed = false;
           function showFailure(runtime) {
@@ -93,9 +98,13 @@
                   script.onerror = () => {
                     script.onload = script.onerror = null;
                     script.remove();
+                    retryCurrent = true;
                     reject({ kind: 'network' });
                   };
-                  script.src = source;
+                  const url = new URL(source, document.baseURI);
+                  // WebKit can reuse a failed preload for this document.
+                  if (retryCurrent) url.searchParams.set('load-retry', String(++retrySerial));
+                  script.src = url.href;
                   document.head.append(script);
                 });
                 return;
@@ -115,11 +124,13 @@
                 await load(sources[next]);
                 if (runtimeFailed) throw new Error('Startup execution failed');
                 next++;
+                retryCurrent = false;
               }
               // Standalone editions finish their inline DOMContentLoaded callbacks first.
               await new Promise((resolve) => setTimeout(resolve, 0));
               if (runtimeFailed) throw new Error('Startup execution failed');
-              document.documentElement.dataset.gameReady = 'true';
+              page.dataset.gameReady = 'true';
+              delete page.dataset.gameStarting;
               if (main) {
                 main.inert = false;
                 main.removeAttribute('aria-busy');
@@ -137,6 +148,16 @@
             if (runtimeFailed) location.reload();
             else start();
           });
+          // Start the downloads together. The loader still executes scripts in dependency order.
+          const hints = document.createDocumentFragment();
+          for (const source of sources) {
+            const link = document.createElement('link');
+            link.rel = 'preload';
+            link.as = 'script';
+            link.href = source;
+            hints.append(link);
+          }
+          document.head.append(hints);
           start();
         }
         if (document.readyState === 'loading')
@@ -144,6 +165,17 @@
         else boot();
       })();
     </script>
+    <meta
+      name="description"
+      content="A field of maths gardens. Choose first, second, third or fourth grade."
+    />
+    <link rel="icon" href="assets-mark.svg" />
+    <link rel="stylesheet" href="css/probability.css?v=kojafield-draw-examples" />
+    <link rel="stylesheet" href="css/styles.css?v=kojafield-workbook-layout-final" />
+    <link rel="stylesheet" href="css/gardens.css?v=kojafield-20261127-grade4" />
+    <link rel="stylesheet" href="css/garden-wallet.css?v=kojafield-20261120-release" />
+    <link rel="stylesheet" href="css/garden-room.css?v=kojafield-workbook-layout-final" />
+    <link rel="stylesheet" href="css/garden-house.css?v=kojafield-20261120-release" />
     <script
       type="application/x-kojafield"
       data-game-src="data/grade1.js?v=kojafield-20261120-hint-review-1"
@@ -162,7 +194,7 @@
     ></script>
     <script
       type="application/x-kojafield"
-      data-game-src="js/grade1-simple-questions.js?v=kojafield-20261120-release"
+      data-game-src="js/grade1-simple-questions.js?v=kojafield-worked-example-selection"
     ></script>
     <script
       type="application/x-kojafield"
@@ -170,11 +202,11 @@
     ></script>
     <script
       type="application/x-kojafield"
-      data-game-src="js/grade2-questions.js?v=kojafield-20261120-release"
+      data-game-src="js/grade2-questions.js?v=kojafield-five-item-rows"
     ></script>
     <script
       type="application/x-kojafield"
-      data-game-src="js/i18n-grade2.js?v=kojafield-20261120-release"
+      data-game-src="js/i18n-grade2.js?v=kojafield-lesson-audit"
     ></script>
     <script
       type="application/x-kojafield"
@@ -186,27 +218,39 @@
     ></script>
     <script
       type="application/x-kojafield"
-      data-game-src="js/grade3-questions-legacy.js?v=kojafield-20261120-release"
+      data-game-src="js/grade3-questions-legacy.js?v=kojafield-lesson-audit"
     ></script>
     <script
       type="application/x-kojafield"
-      data-game-src="js/grade3-questions.js?v=kojafield-20261120-release"
+      data-game-src="js/grade3-questions.js?v=kojafield-lesson-audit"
     ></script>
     <script
       type="application/x-kojafield"
-      data-game-src="js/i18n-grade1.js?v=kojafield-20261120-hint-review-1"
+      data-game-src="data/grade4.js?v=kojafield-lesson-audit"
     ></script>
     <script
       type="application/x-kojafield"
-      data-game-src="js/i18n-grade3.js?v=kojafield-20261120-release"
+      data-game-src="js/grade4-questions.js?v=kojafield-worked-example-selection"
     ></script>
     <script
       type="application/x-kojafield"
-      data-game-src="js/i18n-questions.js?v=kojafield-20261120-hint-review-1"
+      data-game-src="js/i18n-grade4.js?v=kojafield-grade4-20261127"
     ></script>
     <script
       type="application/x-kojafield"
-      data-game-src="js/i18n.js?v=kojafield-20261120-release"
+      data-game-src="js/i18n-grade1.js?v=kojafield-lesson-audit"
+    ></script>
+    <script
+      type="application/x-kojafield"
+      data-game-src="js/i18n-grade3.js?v=kojafield-lesson-audit"
+    ></script>
+    <script
+      type="application/x-kojafield"
+      data-game-src="js/i18n-questions.js?v=kojafield-unit-hint-field"
+    ></script>
+    <script
+      type="application/x-kojafield"
+      data-game-src="js/i18n.js?v=kojafield-first-paint"
     ></script>
     <script
       type="application/x-kojafield"
@@ -214,7 +258,7 @@
     ></script>
     <script
       type="application/x-kojafield"
-      data-game-src="js/grade3-engine.js?v=kojafield-20261120-release"
+      data-game-src="js/grade3-engine.js?v=kojafield-calendar-dates"
     ></script>
     <script
       type="application/x-kojafield"
@@ -222,11 +266,15 @@
     ></script>
     <script
       type="application/x-kojafield"
-      data-game-src="js/bush.js?v=kojafield-20261120-release"
+      data-game-src="js/grade4-engine.js?v=kojafield-lesson-audit"
     ></script>
     <script
       type="application/x-kojafield"
-      data-game-src="js/garden-items.js?v=kojafield-20261120-release"
+      data-game-src="js/bush.js?v=kojafield-probability-chapter-fit"
+    ></script>
+    <script
+      type="application/x-kojafield"
+      data-game-src="js/garden-items.js?v=kojafield-lesson-audit"
     ></script>
     <script
       type="application/x-kojafield"
@@ -238,19 +286,51 @@
     ></script>
     <script
       type="application/x-kojafield"
-      data-game-src="js/garden-rewards.js?v=kojafield-20261120-release"
+      data-game-src="js/probability-grade1.js?v=kojafield-probability-chapter-art"
     ></script>
     <script
       type="application/x-kojafield"
-      data-game-src="js/garden-wallet.js?v=kojafield-20261120-release"
+      data-game-src="js/probability-grade2.js?v=kojafield-lesson-audit"
     ></script>
     <script
       type="application/x-kojafield"
-      data-game-src="js/garden-house.js?v=kojafield-20261120-release"
+      data-game-src="js/probability-grade3.js?v=kojafield-lesson-audit"
     ></script>
     <script
       type="application/x-kojafield"
-      data-game-src="js/gardens.js?v=kojafield-20261120-release"
+      data-game-src="js/probability-grade4.js?v=kojafield-draw-examples"
+    ></script>
+    <script
+      type="application/x-kojafield"
+      data-game-src="js/grade1-visuals.js?v=kojafield-five-item-rows"
+    ></script>
+    <script
+      type="application/x-kojafield"
+      data-game-src="js/probability-legacy.js?v=kojafield-chance-cards-1"
+    ></script>
+    <script
+      type="application/x-kojafield"
+      data-game-src="js/garden-rewards.js?v=kojafield-probability-parity-2"
+    ></script>
+    <script
+      type="application/x-kojafield"
+      data-game-src="js/probability-bean.js?v=kojafield-bean-grass-room"
+    ></script>
+    <script
+      type="application/x-kojafield"
+      data-game-src="js/garden-wallet.js?v=kojafield-probability-parity-2"
+    ></script>
+    <script
+      type="application/x-kojafield"
+      data-game-src="js/probability.js?v=kojafield-active-garden"
+    ></script>
+    <script
+      type="application/x-kojafield"
+      data-game-src="js/garden-house.js?v=kojafield-lesson-audit"
+    ></script>
+    <script
+      type="application/x-kojafield"
+      data-game-src="js/gardens.js?v=kojafield-active-garden"
     ></script>
     <script
       type="application/x-kojafield"
@@ -258,12 +338,12 @@
     ></script>
     <script
       type="application/x-kojafield"
-      data-game-src="js/garden-room.js?v=kojafield-20261120-release"
+      data-game-src="js/garden-room.js?v=kojafield-active-garden"
     ></script>
     <link rel="stylesheet" href="css/game-reset.css?v=kojafield-20261120-release" />
     <script
       type="application/x-kojafield"
-      data-game-src="js/game-reset.js?v=kojafield-20261120-release"
+      data-game-src="js/game-reset.js?v=kojafield-magic-bean-2"
     ></script>
   </head>
   <body>
@@ -290,7 +370,8 @@
         <div class="garden-grade-menu" role="group" aria-label="Choose a maths garden">
           <button type="button" data-garden-grade="1" aria-pressed="true">1st Grade</button
           ><button type="button" data-garden-grade="2" aria-pressed="false">2nd Grade</button
-          ><button type="button" data-garden-grade="3" aria-pressed="false">3rd Grade</button>
+          ><button type="button" data-garden-grade="3" aria-pressed="false">3rd Grade</button
+          ><button type="button" data-garden-grade="4" aria-pressed="false">4th Grade</button>
         </div>
         <div class="garden-toolbar-actions">
           <span class="garden-coin-total" id="room-wallet" aria-label="Coins for your garden"></span
@@ -496,6 +577,43 @@
           </button>
           <div class="garden-entry">
             <a class="button primary enter-garden" id="enter-grade3" href="grade3.html" hidden
+              >Start <span aria-hidden="true">→</span></a
+            >
+          </div>
+        </article>
+        <article class="garden-choice grade-four" data-grade="4">
+          <div class="garden-art" id="grade4-art"></div>
+          <div class="decor-lawn-wrap">
+            <div
+              class="decor-lawn"
+              id="decor-lawn-4"
+              data-decor-grade="4"
+              tabindex="0"
+              role="group"
+              aria-label="Your decoration garden"
+            >
+              <div class="lawn-scenery" aria-hidden="true">
+                <i></i><i></i><i></i><i></i><i></i><i></i>
+              </div>
+              <div class="decor-items" id="decor-items-4"></div>
+              <div class="lawn-welcome">
+                <span aria-hidden="true">✿</span><span>A little space to make your own</span>
+              </div>
+            </div>
+          </div>
+          <button
+            class="garden-pick"
+            id="choose-grade4"
+            aria-expanded="false"
+            aria-controls="enter-grade4"
+          >
+            <span class="garden-sign"
+              ><strong>4th Grade</strong><span>10 chapters · 80 lessons</span
+              ><span id="grade4-progress" class="garden-progress">0 / 80</span></span
+            >
+          </button>
+          <div class="garden-entry">
+            <a class="button primary enter-garden" id="enter-grade4" href="grade4.html" hidden
               >Start <span aria-hidden="true">→</span></a
             >
           </div>
