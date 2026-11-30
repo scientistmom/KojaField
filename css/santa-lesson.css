@@ -1,0 +1,293 @@
+.santa-page .site-header .nav-link {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+}
+
+.santa-page .santa-back {
+  text-decoration: none;
+}
+
+.santa-workbook-heading .answer-counter {
+  touch-action: manipulation;
+  user-select: none;
+}
+
+.santa-message {
+  margin-top: 28px;
+  color: var(--muted);
+  font-size: var(--task-text-size);
+}
+
+.santa-chapter-card {
+  display: block;
+  text-decoration: none;
+}
+
+.santa-chapter-card:focus-visible {
+  outline: none;
+}
+
+.santa-chapter-card:is(:hover, :focus-visible) .g3-level-info {
+  outline: 2px solid #5d8b78;
+  outline-offset: 3px;
+}
+
+.santa-world .world-map {
+  min-height: 0;
+}
+
+.santa-chapter-grid {
+  align-items: start;
+}
+
+.santa-chapter-preview {
+  min-width: 0;
+  padding-inline: 4px;
+}
+
+.santa-chapter-preview svg {
+  max-width: 100%;
+  max-height: 90px;
+}
+
+@media (max-width: 600px) {
+  .santa-chapter-card .g3-level-info,
+  .santa-chapter-preview,
+  .santa-chapter-preview > .lesson-example {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .santa-chapter-card .g3-level-info > strong {
+    padding-inline-end: 0;
+    overflow-wrap: anywhere;
+    hyphens: auto;
+  }
+
+  .santa-chapter-card .g3-level-info > strong::before {
+    content: "";
+    float: right;
+    width: 24px;
+    height: 24px;
+  }
+}
+
+.santa-page :is(.g3-level-art,.prob-result-flower) .santa-plant > .santa-flower {
+  position: static;
+  width: 70px;
+  height: 70px;
+}
+
+.santa-page .prob-result-flower > .santa-plant {
+  max-width: 172px;
+}
+
+.santa-page .g3-play-layout .santa-attempts {
+  margin-block: 0;
+}
+
+.santa-task-body {
+  display: grid;
+  align-content: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.santa-task-body .santa-task-prompt {
+  margin: 0;
+  font-size: var(--task-text-size);
+  overflow-wrap: anywhere;
+}
+
+.santa-task-body .g1-count-choices {
+  justify-self: center;
+}
+
+.santa-task-art {
+  min-width: 0;
+}
+
+.santa-task-art svg {
+  max-height: 180px;
+}
+
+.santa-answer-field {
+  justify-content: center;
+}
+
+.santa-task .santa-choice-art svg,
+.santa-example-answer .santa-choice-art svg {
+  width: 32px;
+  height: 32px;
+  vertical-align: middle;
+}
+
+.santa-task .g1-choice .santa-choice-art svg {
+  width: 50px;
+  max-width: 100%;
+  height: auto;
+}
+
+.santa-task .g1-choice .santa-choice-art svg[data-model="santa-gift-choice"],
+.santa-example-answer .santa-choice-art svg[data-model="santa-gift-choice"] {
+  width: 72px;
+  height: auto;
+}
+
+.santa-task .santa-choice-art svg:is([data-model="santa-shape-option"], [data-model="santa-solid-option"]),
+.santa-example-answer .santa-choice-art svg:is([data-model="santa-shape-option"], [data-model="santa-solid-option"]) {
+  width: 72px;
+  max-width: 100%;
+  height: auto;
+}
+
+.santa-example-answer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #507558;
+  font-size: var(--control-text-size);
+}
+
+.santa-example-answer strong {
+  font-size: var(--task-text-size);
+}
+
+.santa-hint-panel:focus-visible {
+  outline: 3px solid #c89f5c;
+  outline-offset: 2px;
+}
+
+.santa-page .g3-question-tools .santa-hint-toggle[aria-expanded="true"] {
+  background: #e8efdd;
+}
+
+.santa-page .santa-hint-next {
+  margin-top: 10px;
+}
+
+.santa-result .button {
+  text-decoration: none;
+}
+
+.santa-page .save-note:empty {
+  display: none;
+}
+
+.santa-subtraction-fields {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(3px, 1vw, 8px);
+  flex-wrap: nowrap;
+  color: var(--ink);
+  font-size: var(--equation-text-size);
+  font-weight: 700;
+}
+
+.santa-subtraction-fields .santa-answer-input {
+  inline-size: clamp(42px, 12vw, 54px);
+  min-inline-size: 0;
+  padding-inline: 2px;
+  text-align: center;
+}
+
+.santa-chimney-figure {
+  position: relative;
+  width: min(100%, 330px);
+  margin-inline: auto;
+}
+
+.santa-task-art svg[data-model="santa-chimneys"] {
+  max-height: none;
+}
+
+.santa-chimney-figure > svg {
+  width: 100%;
+  height: auto;
+}
+
+.santa-chimney-slot {
+  position: absolute;
+  padding: 0;
+  transform: translate(-50%, -50%);
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.santa-chimney-slot::before {
+  content: "";
+  position: absolute;
+  inset: 50% auto auto 50%;
+  width: max(44px, 100%);
+  height: max(44px, 100%);
+  transform: translate(-50%, -50%);
+}
+
+.santa-chimney-slot > svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+}
+
+.santa-chimney-slot:hover:not(:disabled) > svg {
+  filter: brightness(1.08);
+}
+
+.santa-chimney-slot:focus-visible {
+  outline: 2px solid #9c7338;
+  outline-offset: 2px;
+}
+
+.santa-chimney-slot:disabled {
+  cursor: default;
+}
+
+.santa-chimney-play {
+  justify-self: start;
+}
+
+.santa-chimney-running {
+  opacity: 1;
+  stroke: #b0793f;
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.santa-example-panels {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  justify-self: center;
+  width: min(100%, 560px);
+  gap: clamp(5px, 1.2vw, 12px);
+}
+
+.santa-example-panel {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  margin: 0;
+  padding: clamp(4px, 1.1vw, 12px);
+  border: 1px solid #d7e0ce;
+  border-radius: 10px;
+  background: #f5f8ee;
+  text-align: center;
+}
+
+.santa-example-panel figcaption {
+  color: var(--teal);
+  font-size: var(--control-text-size);
+  font-weight: 700;
+}
+
+@media (min-width: 601px) {
+  .santa-chapter-grid .g3-level-stop[data-completed="true"] .g3-level-info > strong {
+    padding-inline-end: 22px;
+  }
+}

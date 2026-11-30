@@ -1,0 +1,262 @@
+.placed-decor[data-winter-lantern="dim"] [data-winter-piece="lantern-warm"] {
+  visibility: hidden;
+}
+
+.placed-decor[data-winter-lantern="dim"] [data-winter-piece="lantern-glass"] {
+  fill: #c1d4db;
+}
+
+.placed-decor[data-winter-play] [data-winter-effect] {
+  opacity: 0.8;
+}
+
+[data-winter-play="snowman"] [data-winter-piece="snowman-arm"] {
+  transform-origin: 94px 104px;
+  rotate: -12deg;
+}
+
+[data-winter-play="tree"] [data-winter-motion="lights"] {
+  fill: #fff1be;
+}
+
+[data-winter-play="robin"] [data-winter-robin="bird"] {
+  transform-box: fill-box;
+  transform-origin: right bottom;
+  rotate: -9deg;
+}
+
+[data-winter-play="cabin"] [data-winter-motion="glow"] {
+  filter: brightness(1.15);
+}
+
+[data-winter-play="fox"] [data-winter-tail="fox"] {
+  transform-box: fill-box;
+  transform-origin: right center;
+  rotate: -7deg;
+}
+
+[data-winter-play="hare"] [data-winter-ear="front"] {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  rotate: 8deg;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .decor-lawn[data-winter-life="running"]
+    [data-winter-play="snowballs"]
+    [data-winter-piece="rolling-snowball"] {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: winter-roll-snowball 1.45s ease-in-out;
+  }
+
+  .decor-lawn[data-winter-life="running"]
+    [data-winter-play="lantern"][data-winter-lantern="lit"]
+    circle[data-winter-piece="lantern-warm"] {
+    animation: winter-lantern-warmth 1.35s ease-out;
+  }
+
+  .decor-lawn[data-winter-life="running"]
+    [data-winter-play="sled"]
+    [data-winter-piece="sled"] {
+    animation: winter-nudge-sled 1.65s ease-in-out;
+  }
+
+  .decor-lawn[data-winter-life="running"]
+    [data-winter-play="snowman"]
+    [data-winter-piece="snowman-arm"] {
+    animation: winter-wave-twig 1.5s ease-in-out;
+  }
+
+  .decor-lawn[data-winter-life="running"]
+    [data-winter-play="robin"].placed-decor
+    [data-winter-robin="bird"] {
+    animation: winter-snack 1.3s ease-in-out;
+  }
+
+  .decor-lawn[data-winter-life="running"]
+    [data-winter-play="pond"]
+    [data-winter-effect="pond-trace"] {
+    stroke-dasharray: 1;
+    animation: winter-skate-trace 2.1s ease-in-out both;
+  }
+
+  .decor-lawn[data-winter-life="running"]
+    [data-winter-play="slide"]
+    [data-winter-piece="hill-sled"] {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: winter-downhill 2.35s ease-in-out;
+  }
+
+  .decor-lawn[data-winter-life="running"]
+    [data-winter-play="cabin"]
+    [data-winter-effect="cabin-puff"] {
+    animation: winter-chimney-puff 2.25s ease-out both;
+  }
+
+  .decor-lawn[data-winter-life="running"]
+    [data-winter-play="fox"]
+    [data-winter-tail="fox"],
+  .decor-lawn[data-winter-life="running"]
+    [data-winter-play="hare"]
+    [data-winter-ear="front"] {
+    animation: winter-small-wag 0.7s ease-in-out 2;
+  }
+
+  .decor-lawn[data-winter-life="running"]
+    [data-winter-play]
+    :is(
+      [data-winter-effect="snowball-powder"],
+      [data-winter-effect="sled-track"],
+      [data-winter-effect="tree-twinkle"],
+      [data-winter-effect="pond-glint"],
+      [data-winter-effect="hill-track"]
+    ) {
+    animation: winter-detail-fade 2.2s ease-in-out both;
+  }
+}
+
+@keyframes winter-roll-snowball {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  38%,
+  58% {
+    transform: translate(25px, 9px) rotate(44deg);
+  }
+}
+
+@keyframes winter-lantern-warmth {
+  0% {
+    opacity: 0.28;
+  }
+  43% {
+    opacity: 0.96;
+  }
+  100% {
+    opacity: 0.8;
+  }
+}
+
+@keyframes winter-nudge-sled {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50%,
+  64% {
+    translate: 18px 1px;
+  }
+}
+
+@keyframes winter-wave-twig {
+  0%,
+  100% {
+    rotate: 0deg;
+  }
+  28%,
+  65% {
+    rotate: -26deg;
+  }
+  45%,
+  81% {
+    rotate: -13deg;
+  }
+}
+
+@keyframes winter-snack {
+  0%,
+  34%,
+  70%,
+  100% {
+    transform: rotate(9deg);
+  }
+  21%,
+  56% {
+    transform: translate(-1px, 2px) rotate(-7deg);
+  }
+}
+
+@keyframes winter-skate-trace {
+  0% {
+    stroke-dashoffset: 1;
+    opacity: 0;
+  }
+  42%,
+  67% {
+    stroke-dashoffset: 0;
+    opacity: 0.9;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+}
+
+@keyframes winter-downhill {
+  0% {
+    transform: translate(-19px, -33px) rotate(11deg);
+    opacity: 0;
+  }
+  14% {
+    transform: translate(-18px, -32px) rotate(11deg);
+    opacity: 1;
+  }
+  47% {
+    transform: translate(-6px, -11px) rotate(7deg);
+    opacity: 1;
+  }
+  76% {
+    transform: translate(25px, 22px) rotate(-20deg);
+    opacity: 1;
+  }
+  86% {
+    transform: translate(25px, 22px) rotate(-20deg);
+    opacity: 0;
+  }
+  88% {
+    transform: none;
+    opacity: 0;
+  }
+  100% {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+@keyframes winter-chimney-puff {
+  0% {
+    translate: 0 3px;
+    opacity: 0;
+  }
+  27% {
+    opacity: 0.75;
+  }
+  100% {
+    translate: -8px -10px;
+    opacity: 0;
+  }
+}
+
+@keyframes winter-small-wag {
+  0%,
+  100% {
+    rotate: 0deg;
+  }
+  50% {
+    rotate: 11deg;
+  }
+}
+
+@keyframes winter-detail-fade {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  33%,
+  62% {
+    opacity: 0.8;
+  }
+}

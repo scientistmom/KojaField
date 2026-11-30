@@ -1,0 +1,117 @@
+.daily-sun-sky:not([hidden]) {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: clamp(79px, 9vw, 104px);
+  padding: 0 clamp(8px, 2.3vw, 32px);
+  border: 1px solid #cbd9cd;
+  border-bottom: 0;
+  border-radius: 27px 27px 0 0;
+  background: linear-gradient(#dcebef, #e6efe8 60%, #e5ecd6);
+}
+
+.daily-sun-sky:not([hidden]) + .garden-room-field {
+  border-start-start-radius: 0;
+  border-start-end-radius: 0;
+}
+
+.daily-sun-clouds {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: #fffcf1;
+  pointer-events: none;
+}
+
+.daily-sun-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: clamp(0px, 1vw, 8px);
+  max-width: 100%;
+  min-height: 44px;
+  padding-inline-end: 12px;
+  border-radius: 12px;
+  color: #2d5147;
+  text-decoration: none;
+}
+
+.daily-sun-link:focus-visible {
+  outline: 2px solid #4c7869;
+  outline-offset: 1px;
+}
+
+.daily-sun-link:is(:hover, :focus-visible) .daily-sun-label {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.daily-sun-copy {
+  display: grid;
+  min-width: 0;
+  gap: 3px;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.daily-sun-label {
+  font-size: 0.94rem;
+}
+
+.daily-sun-lesson {
+  color: #49675c;
+  font-size: 0.83rem;
+}
+
+.daily-sun-art {
+  display: block;
+}
+
+.daily-sun-link > .daily-sun-art {
+  flex: none;
+  width: clamp(70px, 8vw, 93px);
+  height: auto;
+}
+
+.daily-sun-ray {
+  stroke: #bd8028;
+  stroke-width: 4.2;
+  stroke-linecap: round;
+}
+
+.daily-sun-halo {
+  fill: #f6d275;
+  opacity: 0.32;
+}
+
+.daily-sun-disc {
+  fill: #f7ce70;
+  stroke: #ba8a38;
+  stroke-width: 1.45;
+}
+
+.daily-sun-glint {
+  fill: none;
+  stroke: #fff3cc;
+  stroke-width: 3.25;
+  stroke-linecap: round;
+  opacity: 0.85;
+}
+
+.daily-sun-score-art .daily-sun-art {
+  margin-inline: auto;
+}
+
+html[data-daily-workbook]
+  :is(
+    .garden-wallet-pill,
+    #clear-game,
+    #g1-review,
+    #g3-review,
+    #g3-help,
+    #g1-record,
+    #g3-record
+  ) {
+  display: none;
+}

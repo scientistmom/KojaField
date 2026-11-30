@@ -1,0 +1,118 @@
+.placed-decor:is([data-item-id="winter-fox"], [data-item-id="winter-hare"])
+  > svg {
+  transform: scaleX(var(--winter-heading, 1));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .decor-lawn[data-winter-life="running"]
+    .placed-decor:not(.is-moving)
+    [data-winter-robin="bird"] {
+    transform-box: fill-box;
+    transform-origin: right bottom;
+    animation: winter-robin-peck 16s ease-in-out infinite;
+  }
+
+  .decor-lawn[data-winter-life="running"]
+    .placed-decor:not(.is-moving)
+    [data-winter-motion="smoke"] {
+    animation: winter-smoke 11s ease-out infinite;
+  }
+
+  [data-winter-activity="walking"] [data-winter-paw] {
+    transform-box: fill-box;
+    transform-origin: center top;
+    animation: winter-fox-step 0.69s ease-in-out infinite;
+  }
+
+  [data-winter-activity="walking"]
+    :is(
+      :nth-child(1 of [data-winter-paw="front"]),
+      :nth-child(2 of [data-winter-paw="back"])
+    ) {
+    animation-delay: -0.345s;
+  }
+
+  [data-winter-activity="hopping"] [data-winter-animal-body="hare"] {
+    animation: winter-hare-hop 0.86s ease-in-out infinite;
+  }
+
+  [data-winter-activity="hopping"] [data-winter-paw="back"],
+  [data-winter-activity="visiting"] [data-winter-ear] {
+    transform-box: fill-box;
+    transform-origin: center bottom;
+    animation: winter-fox-step 0.86s ease-in-out infinite;
+  }
+
+  [data-winter-activity="visiting"] [data-winter-ear="rear"] {
+    animation-duration: 2.4s;
+  }
+
+  [data-winter-activity="visiting"] [data-winter-tail="fox"] {
+    transform-box: fill-box;
+    transform-origin: right center;
+    animation: winter-fox-step 2.2s ease-in-out infinite;
+  }
+
+  [data-winter-company="true"][data-item-id="winter-cabin"]
+    [data-winter-motion="glow"] {
+    filter: brightness(1.08);
+  }
+}
+
+@keyframes winter-fox-step {
+  0%,
+  100% {
+    rotate: -7deg;
+  }
+  50% {
+    rotate: 7deg;
+  }
+}
+
+@keyframes winter-hare-hop {
+  0%,
+  15%,
+  86%,
+  100% {
+    translate: 0 0;
+  }
+  55% {
+    translate: 0 -5px;
+  }
+}
+
+@keyframes winter-robin-peck {
+  0%,
+  23%,
+  32%,
+  43%,
+  53%,
+  100% {
+    rotate: 0deg;
+    translate: 0 0;
+  }
+  28%,
+  38% {
+    rotate: -13deg;
+    translate: -1px 1px;
+  }
+  48% {
+    rotate: 4deg;
+    translate: 0 -2px;
+  }
+}
+
+@keyframes winter-smoke {
+  0%,
+  100% {
+    opacity: 0.22;
+    translate: 0 0;
+  }
+  35% {
+    opacity: 0.68;
+  }
+  90% {
+    opacity: 0.17;
+    translate: -5px -7px;
+  }
+}

@@ -1,0 +1,30 @@
+.garden-santa-air {
+  position: absolute;
+  inset: clamp(68px, 6vw, 76px) 0 auto;
+  z-index: 3;
+  height: 142px;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.garden-santa-sleigh {
+  display: block;
+  width: clamp(126px, 16vw, 198px);
+  height: auto;
+  transform: translateX(-100%);
+  transform-origin: 32% 53%;
+  opacity: 0.96;
+  pointer-events: none;
+}
+
+.garden-santa-sparkle {
+  position: absolute;
+  display: block;
+  width: 17px;
+  opacity: 0;
+}
+
+.garden-santa-sparkle > svg {
+  display: block;
+  width: 100%;
+}

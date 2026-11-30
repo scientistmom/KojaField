@@ -1,0 +1,224 @@
+.garden-santa-snowbank {
+  --santa-plant-width: clamp(122px, 16vw, 146px);
+  --santa-plant-height: calc(var(--santa-plant-width) * 145 / 190);
+  --santa-ground-top: calc(var(--santa-plant-height) + 66px);
+  --santa-ground-height: 36px;
+  --santa-ground-left: max(75px, var(--santa-plant-width) / 2);
+  --santa-ground-width: calc(100% - 2 * var(--santa-ground-left));
+  position: relative;
+  order: 0;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.garden-santa-snowbank:is([data-santa-state="gift"], [data-santa-state="grown"]) {
+  min-height: calc(var(--santa-ground-top) + var(--santa-ground-height) + 5px);
+}
+
+.garden-santa-snowbank[hidden] {
+  display: none;
+}
+
+.garden-santa-ground {
+  position: absolute;
+  inset-block-start: var(--santa-ground-top);
+  inset-inline-start: var(--santa-ground-left);
+  width: var(--santa-ground-width);
+  height: var(--santa-ground-height);
+  pointer-events: none;
+}
+
+.garden-santa-patch {
+  position: absolute;
+  inset-block-start: calc(var(--santa-gift-y, 25%) - var(--santa-plant-height));
+  inset-inline-start: var(--santa-gift-x, 50%);
+  width: var(--santa-plant-width);
+  min-height: var(--santa-plant-height);
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.garden-santa-patch .garden-santa-control {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  width: max(100%, 146px);
+  margin-inline-start: 50%;
+  min-height: 44px;
+  padding: 0;
+  overflow: visible;
+  border: 0;
+  background: none;
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  touch-action: manipulation;
+  transform: translateX(-50%);
+  pointer-events: auto;
+}
+
+.garden-santa-patch .garden-santa-control:hover {
+  background: none;
+}
+
+.garden-santa-patch .garden-santa-control:focus-visible {
+  outline: none;
+}
+
+.garden-santa-patch .garden-santa-control > svg,
+.garden-santa-germination > svg {
+  display: block;
+  width: var(--santa-plant-width);
+  height: auto;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.garden-santa-snowbank[data-santa-state="gift"] .garden-santa-control {
+  /* Keep the hit area around the gift even while the space above it is empty. */
+  margin-block-start: calc(var(--santa-plant-width) * 60 / 190);
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.garden-santa-snowbank[data-santa-dragging] .garden-santa-control {
+  cursor: grabbing;
+}
+
+.garden-santa-snowbank[data-santa-state="gift"] .garden-santa-gift {
+  margin-block-start: calc(var(--santa-plant-width) * -60 / 190);
+}
+
+.garden-santa-label.chapter-name {
+  grid-template-columns: minmax(0, 1fr);
+  cursor: inherit;
+}
+
+.garden-santa-control:hover .garden-santa-label {
+  background: #fff7d7;
+}
+
+.garden-santa-control:focus-visible .garden-santa-label {
+  background: #fff8df;
+  box-shadow: inset 0 0 0 3px #397965;
+}
+
+.garden-santa-hidden-copy {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.garden-santa-error {
+  position: absolute;
+  inset: 100% auto auto 50%;
+  width: max(100%, 146px);
+  margin: 5px 0 0;
+  padding: 5px 7px;
+  transform: translateX(-50%);
+  border: 1px solid #c3b489;
+  border-radius: 3px 5px 4px 3px;
+  background: #fff8df;
+  text-align: center;
+}
+
+.garden-santa-gift .garden-santa-seed {
+  opacity: 0;
+}
+
+[data-santa-motion="drop"] :is(.garden-santa-box, .garden-santa-lid) {
+  animation: garden-santa-delivery 850ms cubic-bezier(.39, .24, .46, 1) both;
+  pointer-events: visiblePainted;
+}
+
+.garden-santa-germination {
+  position: absolute;
+  inset: 0 auto auto 50%;
+  opacity: 0;
+  transform: translateX(-50%);
+  pointer-events: none;
+  animation: garden-santa-opening 780ms ease-out both;
+}
+
+[data-santa-motion="grow"] .garden-santa-germination .garden-santa-lid {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: garden-santa-lid-open 700ms ease-out both;
+}
+
+[data-santa-motion="grow"] .garden-santa-germination .garden-santa-seed {
+  animation: garden-santa-seed-show 750ms ease-out both;
+}
+
+[data-santa-motion="grow"] .garden-santa-plant {
+  animation: garden-santa-sprout 850ms 390ms ease-out both;
+}
+
+[data-santa-motion="grow"] .garden-santa-label {
+  animation: garden-santa-label-show 250ms 780ms ease-out backwards;
+}
+
+@keyframes garden-santa-delivery {
+  0% { transform: translate(-8px, var(--santa-drop, -116px)); opacity: 0.25; }
+  76% { transform: translateY(0); opacity: 1; }
+  89% { transform: translateY(-4px); }
+  100% { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes garden-santa-opening {
+  0%, 48% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+@keyframes garden-santa-lid-open {
+  0% { transform: none; }
+  68%, 100% { transform: translate(18px, -29px) rotate(-19deg); }
+}
+
+@keyframes garden-santa-seed-show {
+  0%, 20% { opacity: 0; transform: translateY(5px); }
+  46%, 72% { opacity: 1; transform: translateY(-12px); }
+  100% { opacity: 0; transform: translateY(-3px); }
+}
+
+@keyframes garden-santa-sprout {
+  0% { clip-path: inset(96% -4px -4px); opacity: 0; }
+  31% { opacity: 1; }
+  100% { clip-path: inset(-4px); opacity: 1; }
+}
+
+@keyframes garden-santa-label-show {
+  from { opacity: 0; }
+}
+
+@media (min-width: 741px) {
+  .garden-santa-snowbank {
+    --santa-ground-top: clamp(244px, 26vw, 332px);
+    --santa-ground-height: 117px;
+    --santa-ground-left: 75px;
+    --santa-ground-width: 48px;
+  }
+
+  .garden-santa-snowbank:is([data-santa-state="gift"], [data-santa-state="grown"]) {
+    min-height: 0;
+  }
+
+  .garden-room-field .garden-choice:has(> .garden-santa-snowbank:is([data-santa-state="gift"], [data-santa-state="grown"]):not([hidden])) > .garden-art {
+    --santa-verge-width: 160px;
+    width: calc(100% - var(--santa-verge-width));
+    margin-inline: var(--santa-verge-width) 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .garden-santa-snowbank * {
+    animation: none !important;
+  }
+}

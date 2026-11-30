@@ -1,0 +1,65 @@
+.garden-snowfall {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: grid;
+  grid-template-rows: repeat(var(--snow-bands, 1), minmax(0, 1fr));
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.garden-snowfall[hidden] {
+  display: none;
+}
+
+.daily-sun-sky > .garden-snowfall {
+  z-index: auto;
+}
+
+.garden-snowfall-band {
+  position: relative;
+}
+
+.garden-snowfall-flake {
+  position: absolute;
+  top: -21px;
+  width: var(--snow-size);
+  height: var(--snow-size);
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 0 0.5px #7ea5ba77;
+  animation: garden-snow-fall linear infinite paused;
+}
+
+[data-snow-running] > .garden-snowfall-flake {
+  animation-play-state: running;
+}
+
+body:has(dialog[open]) .garden-snowfall-flake {
+  animation-play-state: paused;
+}
+
+@keyframes garden-snow-fall {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0);
+  }
+  7%,
+  93% {
+    opacity: 0.78;
+  }
+  53% {
+    transform: translate(var(--snow-turn), calc(var(--snow-fall) * 0.53));
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--snow-drift), var(--snow-fall));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .garden-snowfall {
+    display: none;
+  }
+}
