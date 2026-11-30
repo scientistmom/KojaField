@@ -17,6 +17,7 @@
         let hungarian = false;
         try {
           hungarian = localStorage.getItem('kojagarden.language') === 'hu';
+          if (localStorage.getItem('kojagarden.theme.v1') === 'winter') page.dataset.gardenTheme = 'winter';
         } catch {}
         page.lang = hungarian ? 'hu' : 'en';
         page.dataset.gameStarting = '';
@@ -241,13 +242,14 @@
       type="application/x-kojafield"
       data-game-src="js/grade1-task-cues.js?v=kojafield-20261120-release"
     ></script>
+    <script type="application/x-kojafield" data-game-src="js/garden-winter-items.js?v=3"></script>
     <script
       type="application/x-kojafield"
-      data-game-src="js/garden-items.js?v=kojafield-lesson-audit"
+      data-game-src="js/garden-items.js?v=kojafield-winter-1"
     ></script>
     <script
       type="application/x-kojafield"
-      data-game-src="js/garden-house-model.js?v=kojafield-20261120-release"
+      data-game-src="js/garden-house-model.js?v=kojafield-multiple-houses"
     ></script>
     <script
       type="application/x-kojafield"
@@ -259,19 +261,28 @@
     ></script>
     <script
       type="application/x-kojafield"
-      data-game-src="js/garden-rewards.js?v=kojafield-probability-parity-2"
+      data-game-src="js/garden-rewards.js?v=kojafield-multiple-houses"
     ></script>
     <script
       type="application/x-kojafield"
       data-game-src="js/probability-bean.js?v=kojafield-bean-grass-room"
     ></script>
+    <script type="application/x-kojafield" data-game-src="js/santa-place-value.js?v=9"></script>
+    <script type="application/x-kojafield" data-game-src="js/santa-calendar.js?v=9"></script>
+    <script type="application/x-kojafield" data-game-src="js/santa-weighing.js?v=12"></script>
+    <script type="application/x-kojafield" data-game-src="js/santa-shapes.js?v=9"></script>
+    <script type="application/x-kojafield" data-game-src="js/santa-chimneys.js?v=19"></script>
+    <script type="application/x-kojafield" data-game-src="js/santa-content.js?v=19"></script>
+    <script type="application/x-kojafield" data-game-src="js/santa-season.js?v=19"></script>
     <script
       type="application/x-kojafield"
-      data-game-src="js/garden-wallet.js?v=kojafield-probability-parity-2"
+      data-game-src="js/garden-wallet.js?v=kojafield-santa-1"
     ></script>
+    <script type="application/x-kojafield" data-game-src="js/daily-practice.js?v=kojafield-daily-2"></script>
+    <script type="application/x-kojafield" data-game-src="js/daily-sun.js?v=kojafield-daily-2"></script>
     <script
       type="application/x-kojafield"
-      data-game-src="js/probability.js?v=kojafield-active-garden"
+      data-game-src="js/probability.js?v=kojafield-daily-1"
     ></script>
     <script
       type="application/x-kojafield"
@@ -283,12 +294,15 @@
     ></script>
     <script
       type="application/x-kojafield"
-      data-game-src="js/grade1-app.js?v=kojafield-lesson-audit"
+      data-game-src="js/grade1-app.js?v=kojafield-daily-2"
     ></script>
+    <script type="application/x-kojafield" data-game-src="js/garden-theme.js?v=1"></script>
+    <link rel="stylesheet" href="css/daily-sun.css?v=kojafield-daily-1" />
+    <link rel="stylesheet" href="css/garden-theme.css?v=7" />
     <link rel="stylesheet" href="css/game-reset.css?v=kojafield-20261120-release" />
     <script
       type="application/x-kojafield"
-      data-game-src="js/game-reset.js?v=kojafield-magic-bean-2"
+      data-game-src="js/game-reset.js?v=kojafield-santa-1"
     ></script>
   </head>
   <body>

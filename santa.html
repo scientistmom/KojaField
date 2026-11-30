@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en" data-garden-theme="winter">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#f3f5f0" />
+    <title>KojaField · Poinsettia</title>
+    <script>
+      try {
+        if (localStorage.getItem('kojagarden.language') === 'hu') {
+          document.documentElement.lang = 'hu';
+          document.title = 'KojaMező · Mikulásvirág';
+        }
+      } catch {}
+    </script>
+    <link rel="icon" href="assets-mark.svg" />
+    <link rel="stylesheet" href="css/probability.css?v=kojafield-draw-examples" />
+    <link rel="stylesheet" href="css/styles.css?v=kojafield-workbook-layout-final" />
+    <link rel="stylesheet" href="css/gardens.css?v=kojafield-20261127-grade4" />
+    <link rel="stylesheet" href="css/grade1.css?v=kojafield-workbook-layout-final" />
+    <link rel="stylesheet" href="css/grade3.css?v=kojafield-workbook-layout-final" />
+    <link rel="stylesheet" href="css/garden-wallet.css?v=kojafield-20261120-release" />
+    <link rel="stylesheet" href="css/garden-theme.css?v=7" />
+    <link rel="stylesheet" href="css/santa-lesson.css?v=13" />
+  </head>
+  <body class="santa-page">
+    <a class="skip-link" id="santa-skip" href="#main" hidden>Skip to content</a>
+    <header class="site-header garden-lesson-header">
+      <a class="brand" id="santa-home" href="index.html"
+        ><span class="brand-symbol" aria-hidden="true">✿</span><span id="santa-brand"></span></a
+      >
+      <nav id="santa-nav" aria-label="Navigation" hidden>
+        <a id="santa-garden-link" class="nav-link field-link" href="index.html"></a>
+        <a id="santa-map-link" class="nav-link active" href="santa.html"></a>
+      </nav>
+      <label class="language-picker">
+        <span class="sr-only" id="santa-language-label">Language</span>
+        <select id="santa-language" aria-labelledby="santa-language-label">
+          <option value="en">EN</option>
+          <option value="hu">HU</option>
+        </select>
+      </label>
+    </header>
+    <main id="main">
+      <p class="santa-message" id="santa-loading" role="status"></p>
+      <button class="button primary" id="santa-retry" type="button" hidden></button>
+    </main>
+    <script>
+      (() => {
+        const hu = document.documentElement.lang === 'hu';
+        const status = document.getElementById('santa-loading');
+        const retry = document.getElementById('santa-retry');
+        const scripts = [
+          ['bush', () => typeof window.TideBush?.drawPath === 'function'],
+          ['santa-place-value', () => typeof window.KojaSantaPlaceValue?.lesson === 'function'],
+          ['santa-calendar', () => typeof window.KojaSantaCalendar?.lesson === 'function'],
+          ['santa-weighing', () => typeof window.KojaSantaWeighing?.lesson === 'function'],
+          ['santa-shapes', () => typeof window.KojaSantaShapes?.lesson === 'function'],
+          ['santa-chimneys', () => typeof window.KojaSantaChimneys?.lesson === 'function'],
+          ['santa-content', () => typeof window.KojaSantaContent?.questions === 'function'],
+          ['santa-flower', () => typeof window.KojaSantaFlower?.flower === 'function'],
+          ['santa-season', () => typeof window.KojaSantaSeason?.getLesson === 'function'],
+          ['santa-lesson', () => document.body.dataset.santaReady === 'true'],
+        ];
+
+        async function start() {
+          status.textContent = hu ? 'Nyílik a Mikulásvirág…' : 'Opening the Poinsettia Patch…';
+          retry.hidden = true;
+          retry.disabled = true;
+          document.getElementById('santa-brand').textContent = hu ? 'KojaMező' : 'KojaField';
+          document.getElementById('santa-language').value = hu ? 'hu' : 'en';
+          for (const [name, ready] of scripts) {
+            for (let attempt = 0; attempt < 3 && !ready(); attempt++) {
+              const url = new URL('js/' + name + '.js?v=26', document.baseURI);
+              if (attempt) url.searchParams.set('retry', Date.now() + '-' + attempt);
+              await new Promise((resolve) => {
+                const script = document.createElement('script');
+                script.src = url.href;
+                script.onload = script.onerror = () => {
+                  script.remove();
+                  resolve();
+                };
+                document.head.append(script);
+              });
+            }
+            if (!ready()) {
+              document.getElementById('main').replaceChildren(status, retry);
+              status.textContent = hu
+                ? 'A fejezet fájljai nem töltődtek be.'
+                : 'The chapter files could not load.';
+              retry.disabled = false;
+              retry.hidden = false;
+              return;
+            }
+          }
+        }
+
+        retry.textContent = hu ? 'Próbáld újra' : 'Try again';
+        retry.addEventListener('click', start);
+        start();
+      })();
+    </script>
+  </body>
+</html>
