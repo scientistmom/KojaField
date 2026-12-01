@@ -45,9 +45,20 @@ try{const text=localStorage.getItem(KEY);if(text===storedState)return;const late
     }$("g3-record").innerHTML=`<span>${s.completed?"✓ Complete":"In progress"}</span><span>${s.hintsUsed} hints used · ${s.attempts} sets handed in</span>`}function startFresh(options){E.newRun(state,C,state.selected,options);renderPlay();persist();$("g3-form").scrollIntoView({block:"start",behavior:"instant"})}function dailyScore(result) {
     return Daily.score(result, run().kind === "mission" ? session().missions : undefined);
   }
-  function renderResult(){const r=run(),result=r.result||r.previousResult;W?.renderReward($("g3-reward"),course,state.selected,r);if (!daily) window.KojaProbability?.paintLessonReward(grade,$("g3-result"),state,C,result.passed&&!["practice","targeted"].includes(r.kind));$("g3-retry-mission").hidden=r.kind!=="mission";const dailyFinished = daily && (r.kind === "mission"
+  function renderResult() {
+    const r = run(), result = r.result || r.previousResult;
+    $("g3-retry-mission").hidden = r.kind !== "mission";
+    const reward = $("g3-reward");
+    const dailyFinished = daily && (r.kind === "mission"
       ? session().missions.every((mission) => mission.passed)
       : result.passed);
+    if (daily) {
+      reward.hidden = true;
+      if (dailyFinished) window.KojaGardenWallet?.renderDailyReward?.(reward, daily);
+    } else {
+      W?.renderReward(reward, course, state.selected, r);
+      window.KojaProbability?.paintLessonReward(grade, $("g3-result"), state, C, result.passed && !["practice", "targeted"].includes(r.kind));
+    }
     $("g3-result-title").textContent=dailyFinished ? "Daily lesson complete" : result.passed?r.kind==="targeted"?"Practice finished":r.kind==="mission"?"Mission complete":"In bloom":(daily ? "Check again" : "Keep growing");$("g3-result-copy").textContent=`${result.correct} of ${result.total} correct. ${result.correct<result.total?"Check the same answers again. Tap ✓ for each, then Check again.":r.kind==="targeted"?"Return to your lesson to continue.":daily?"You checked your whole set.":"Careful checking helped your garden grow."}`;$("g3-targeted").replaceChildren();for(const skill of daily ? [] : result.weakSkills){const b=document.createElement("button");b.type="button";b.textContent=skillTitle(skill);b.addEventListener("click",()=>startFresh({kind:"targeted",skill}));$("g3-targeted").append(b)}const tips=[...new Set((daily ? [] : result.weakSkills).flatMap(skill=>C.levels.find(l=>l.skill===skill)?.commonMistakes||[]))];$("g3-mistakes").hidden=!tips.length;$("g3-mistake-copy").textContent=tips.slice(0,2).join(" ");const nextLevel=C.levels.find(l=>l.number===level().number+1),nextWorld=C.worlds.find(w=>w.id===nextLevel?.world);$("g3-next-run").hidden=false;$("g3-revise").classList.toggle("primary",!result.passed);$("g3-revise").classList.toggle("quiet",result.passed);$("g3-next-run").classList.toggle("primary",result.passed);$("g3-next-run").classList.toggle("quiet",!result.passed);$("g3-next-run").textContent=r.kind==="targeted"?"Return to lesson →":r.kind==="practice"?"Start lesson →":r.kind==="mission"&&result.passed&&session().missions.some(m=>!m.passed)?"Next mission →":daily&&result.passed?"Garden →":result.passed&&r.kind!=="targeted"?nextLevel?level().type==="checkpoint"?`Next chapter: ${nextWorld.name} →`:"Next level →":"Garden →":"Fresh questions →"}$("g3-answer-count").addEventListener("dblclick",()=>{const s=session(),r=s.run;if(view!=="play"||!r||r.phase!=="review"||r.result||!readyRun(r))return;r.checked.fill(true);persist();renderPlay()});$("g3-form").addEventListener("submit",event=>{event.preventDefault();const r=run();if(!readyRun(r))return;if(r.phase==="answer"){if(E.beginReview(r)){persist();renderPlay();const firstCheck = $('g3-questions').querySelector(".g3-check");
       if (daily) firstCheck?.scrollIntoView({ block: "center", behavior: "instant" });
       firstCheck?.focus({ preventScroll: true });}}else if(E.canSubmit(r)){const result = E.submit(state, C, state.selected);

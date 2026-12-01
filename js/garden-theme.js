@@ -1,16 +1,37 @@
 (function (root) {
   "use strict";
 
-  const key = "kojagarden.theme.v1";
+  const key = "kojagarden.theme.v2";
   const page = document.documentElement;
-  const select = document.getElementById("garden-theme");
-  const label = document.getElementById("garden-theme-label");
-  let theme = page.dataset.gardenTheme === "winter" ? "winter" : "garden";
+  let select;
+  let label;
+  let theme = readTheme();
+  page.dataset.gardenTheme = theme;
 
-  function paint() {
-    page.dataset.gardenTheme = theme;
-    const hu = page.lang === "hu";
+  function season() {
+    const now = new Date();
+    const defaultTheme = now.getMonth() === 11 ? "winter" : "garden";
+    return { id: now.getFullYear() + ":" + defaultTheme, defaultTheme };
+  }
+
+  function isTheme(value) {
+    return value === "garden" || value === "winter";
+  }
+
+  function readTheme() {
+    const { id, defaultTheme } = season();
+    try {
+      const preference = JSON.parse(root.localStorage.getItem(key));
+      if (preference?.season === id && isTheme(preference.theme)) {
+        return preference.theme;
+      }
+    } catch {}
+    return defaultTheme;
+  }
+
+  function paintPicker() {
     if (!select || !label) return;
+    const hu = page.lang === "hu";
     label.textContent = hu ? "Kert témája" : "Garden theme";
     select.options[0].textContent = hu ? "Virágoskert" : "Flower garden";
     select.options[1].textContent = hu ? "Téli kert" : "Winter garden";
@@ -20,35 +41,39 @@
   function apply(value) {
     if (value === theme) return;
     theme = value;
-    paint();
+    page.dataset.gardenTheme = theme;
+    paintPicker();
     root.dispatchEvent(
       new CustomEvent("kojagardenthemechange", { detail: { theme } }),
     );
   }
 
   function set(value) {
-    if (value !== "garden" && value !== "winter") return;
+    if (!isTheme(value)) return;
     try {
-      root.localStorage.setItem(key, value);
+      root.localStorage.setItem(key, JSON.stringify({ season: season().id, theme: value }));
     } catch {}
     apply(value);
   }
 
   function restore() {
-    try {
-      apply(root.localStorage.getItem(key) === "winter" ? "winter" : "garden");
-    } catch {}
+    apply(readTheme());
+  }
+
+  function bindPicker() {
+    select = document.getElementById("garden-theme");
+    label = document.getElementById("garden-theme-label");
+    select?.addEventListener("change", () => set(select.value));
+    paintPicker();
   }
 
   root.KojaGardenTheme = Object.freeze({ current: () => theme, set });
-  select?.addEventListener("change", () => set(select.value));
-  root.addEventListener("kojagardenlanguagechange", paint);
+  document.addEventListener("DOMContentLoaded", bindPicker, { once: true });
+  root.addEventListener("kojagardenlanguagechange", paintPicker);
   root.addEventListener("pageshow", (event) => {
     if (event.persisted) restore();
   });
   root.addEventListener("storage", (event) => {
     if (event.key === null || event.key === key) restore();
   });
-  restore();
-  paint();
 })(window);

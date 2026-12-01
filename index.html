@@ -10,6 +10,7 @@
         visibility: hidden;
       }
     </style>
+    <script src="js/garden-theme.js?v=2"></script>
     <script data-game-loader>
       (function () {
         'use strict';
@@ -19,9 +20,6 @@
           hungarian = localStorage.getItem('kojagarden.language') === 'hu';
         } catch {}
         page.lang = hungarian ? 'hu' : 'en';
-        try {
-          if (localStorage.getItem('kojagarden.theme.v1') === 'winter') page.dataset.gardenTheme = 'winter';
-        } catch {}
         page.dataset.gameStarting = '';
         const title = document.querySelector('title');
         if (hungarian && title?.dataset.titleHu) {
@@ -329,13 +327,13 @@
     <script type="application/x-kojafield" data-game-src="js/santa-season.js?v=19"></script>
     <script
       type="application/x-kojafield"
-      data-game-src="js/garden-wallet.js?v=kojafield-santa-1"
+      data-game-src="js/garden-wallet.js?v=kojafield-daily-reward-1"
     ></script>
     <script
       type="application/x-kojafield"
-      data-game-src="js/probability.js?v=kojafield-daily-1"
+      data-game-src="js/probability.js?v=kojafield-daily-reward-1"
     ></script>
-    <script type="application/x-kojafield" data-game-src="js/daily-practice.js?v=kojafield-daily-2"></script>
+    <script type="application/x-kojafield" data-game-src="js/daily-practice.js?v=kojafield-daily-reward-1"></script>
     <script
       type="application/x-kojafield"
       data-game-src="js/garden-house.js?v=kojafield-multiple-houses"
@@ -349,7 +347,6 @@
       type="application/x-kojafield"
       data-game-src="js/garden-life.js?v=kojafield-winter-life-1"
     ></script>
-    <script type="application/x-kojafield" data-game-src="js/garden-theme.js?v=1"></script>
     <script type="application/x-kojafield" data-game-src="js/garden-winter-life.js?v=2"></script>
     <script
       type="application/x-kojafield"

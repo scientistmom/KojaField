@@ -4,6 +4,7 @@
   const dayMilliseconds = 86_400_000;
   const keepDays = 2;
   const keepSetsPerDay = 2;
+  const rewardCoins = 50;
   const validSet = (value) =>
     typeof value === "string" && /^[a-z0-9]{1,16}$/.test(value);
   const assignments = new Map();
@@ -14,6 +15,10 @@
   const validDate = (date) =>
     typeof date === "string" && /^\d{4}-\d{2}-\d{2}$/.test(date);
   const dayIndex = (date) => Date.parse(date + "T00:00:00Z") / dayMilliseconds;
+  const records = (value) =>
+    value && typeof value === "object" && !Array.isArray(value) ? value : {};
+  const validReceipt = (date, set) =>
+    validDate(date) && Number.isFinite(dayIndex(date)) && (set === "" || validSet(set));
   function validLesson(grade, lesson) {
     if (Number.isInteger(lesson))
       return Boolean(
@@ -45,21 +50,33 @@
     ].join("-");
   }
 
-  function read(key) {
+  function stored(key) {
     try {
-      return JSON.parse(root.localStorage.getItem(key));
+      return root.localStorage.getItem(key);
     } catch {
       return null;
     }
   }
 
+  function decode(value) {
+    try {
+      return JSON.parse(value);
+    } catch {
+      return null;
+    }
+  }
+
+  const read = (key) => decode(stored(key));
+
   function readSchedule(grade) {
-    const schedule = read(scheduleKey(grade));
-    const stored =
-      schedule && typeof schedule === "object" && !Array.isArray(schedule)
-        ? schedule
-        : {};
-    return { ...stored, ...assignments.get(grade) };
+    const saved = records(read(scheduleKey(grade)));
+    const pending = assignments.get(grade);
+    if (!pending) return saved;
+    return {
+      ...saved,
+      ...pending,
+      rewards: { ...records(pending.rewards), ...records(saved.rewards) },
+    };
   }
 
   function savedKeys(value, storage = root.localStorage) {
@@ -84,6 +101,9 @@
     const retainedSchedule = Object.fromEntries(
       Object.entries(schedule).filter(([date]) => retained(date)),
     );
+    const rewards = records(schedule.rewards);
+    // Workbooks expire after two days. Earned coins still fund garden purchases.
+    if (Object.keys(rewards).length) retainedSchedule.rewards = rewards;
     try {
       const storage = root.localStorage;
       const prefix = workbookPrefix(grade);
@@ -217,10 +237,33 @@
     return { correct, total: result.total * missions.length };
   }
 
+  function walletInput(value) {
+    const grade = gradeNumber(value);
+    if (!grade) return null;
+    return assignments.has(grade)
+      ? JSON.stringify(readSchedule(grade))
+      : stored(scheduleKey(grade));
+  }
+
+  function earned(input) {
+    const count = Object.entries(records(decode(input)?.rewards)).filter(([date, set]) =>
+      validReceipt(date, set),
+    ).length;
+    return count ? [{ key: "daily", kind: "daily", coins: rewardCoins * count }] : [];
+  }
+
+  function rewardFor(assignment) {
+    if (!assignment) return 0;
+    const { grade, date, set } = assignment;
+    const receipt = readSchedule(grade).rewards?.[date];
+    return validReceipt(date, receipt) && receipt === (set || "") ? rewardCoins : 0;
+  }
+
   function record(assignment, correct, total) {
     const result = { correct, total };
     if (!assignment || !validScore(result)) return false;
-    const { grade, date, lesson } = assignment;
+    const { grade, date, lesson, set } = assignment;
+    if (set != null && !validSet(set)) return false;
     const schedule = readSchedule(grade);
     const saved = pick(grade, date, schedule[date]);
     if (!saved || saved.lesson !== lesson) return false;
@@ -229,7 +272,12 @@
       correct * saved.result.total > saved.result.correct * total
     ) {
       schedule[date] = { lesson, result };
+      const awarded = correct === total && !validReceipt(date, schedule.rewards?.[date]);
+      if (awarded) {
+        schedule.rewards = { ...records(schedule.rewards), [date]: set ?? "" };
+      }
       writeSchedule(grade, schedule);
+      if (awarded) root.KojaGardenWallet?.refresh();
       root.dispatchEvent(new Event("kojadailychange"));
     }
     return true;
@@ -245,5 +293,8 @@
     score,
     record,
     savedKeys,
+    walletInput,
+    earned,
+    rewardFor,
   });
 })(window);
