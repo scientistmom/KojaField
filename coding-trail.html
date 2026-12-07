@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f6f4ed" />
+    <title>Coding Trail · KojaField</title>
+    <script>
+      try {
+        if (localStorage.getItem('kojagarden.language') === 'hu') {
+          document.documentElement.lang = 'hu';
+          document.title = 'Kódösvény · KojaMező';
+        }
+      } catch {}
+    </script>
+    <script src="js/garden-theme.js?v=2"></script>
+    <link rel="icon" href="assets-mark.svg" />
+    <link rel="stylesheet" href="css/probability.css?v=kojafield-draw-examples" />
+    <link rel="stylesheet" href="css/styles.css?v=kojafield-workbook-layout-final" />
+    <link rel="stylesheet" href="css/gardens.css?v=kojafield-20261127-grade4" />
+    <link rel="stylesheet" href="css/grade3.css?v=kojafield-workbook-layout-final" />
+    <link rel="stylesheet" href="css/garden-wallet.css?v=kojafield-20261120-release" />
+    <link rel="stylesheet" href="css/garden-theme.css?v=7" />
+    <link rel="stylesheet" href="css/coding-trail.css?v=18" />
+    <script src="data/coding-trail-lower.js?v=4" defer></script>
+    <script src="data/coding-trail-upper.js?v=7" defer></script>
+    <script src="js/bush.js?v=coding-trail-1" defer></script>
+    <script src="js/garden-rewards.js?v=kojafield-multiple-houses" defer></script>
+    <script src="js/garden-wallet.js?v=coding-trail-1" defer></script>
+    <script src="js/coding-trail.js?v=3" defer></script>
+    <script src="js/coding-trail-visuals.js?v=13" defer></script>
+    <script src="js/coding-trail-bean.js?v=2" defer></script>
+    <script src="js/coding-trail-workbook.js?v=10" defer></script>
+  </head>
+  <body class="coding-trail-page">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header garden-lesson-header">
+      <a class="brand" href="index.html">
+        <span class="brand-symbol" aria-hidden="true">✿</span><span id="coding-brand"></span>
+      </a>
+      <nav aria-label="Navigation">
+        <a id="coding-gardens" class="nav-link field-link" href="index.html"></a>
+        <a id="coding-map" class="nav-link active" href="coding-trail.html"></a>
+      </nav>
+      <label class="language-picker">
+        <span class="sr-only" id="coding-language-label">Language</span>
+        <select id="coding-language" aria-labelledby="coding-language-label">
+          <option value="en">EN</option>
+          <option value="hu">HU</option>
+        </select>
+      </label>
+    </header>
+    <main id="main"></main>
+  </body>
+</html>

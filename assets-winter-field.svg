@@ -9,16 +9,23 @@
       <stop stop-color="#eff3ef"/>
       <stop offset="1" stop-color="#fafbf7"/>
     </linearGradient>
-    <pattern id="flakes" width="184" height="112" patternUnits="userSpaceOnUse">
-      <g fill="#fff" opacity=".78">
-        <circle cx="18" cy="23" r="2"/>
-        <circle cx="111" cy="62" r="2.6"/>
-        <circle cx="72" cy="94" r="1.8"/>
-        <circle cx="163" cy="15" r="1.3"/>
-        <circle cx="159" cy="95" r="2.3"/>
-        <circle cx="56" cy="48" r="1.2"/>
-      </g>
-    </pattern>
+    <g id="snow-dots" fill="#fff">
+      <circle cx="18" cy="23" r="2"/>
+      <circle cx="111" cy="62" r="2.6"/>
+      <circle cx="72" cy="94" r="1.8"/>
+      <circle cx="163" cy="15" r="1.3"/>
+      <circle cx="159" cy="95" r="2.3"/>
+      <circle cx="56" cy="48" r="1.2"/>
+    </g>
+    <g id="snow-dot-row">
+      <use href="#snow-dots"/>
+      <use href="#snow-dots" x="184"/>
+      <use href="#snow-dots" x="368"/>
+      <use href="#snow-dots" x="552"/>
+      <use href="#snow-dots" x="736"/>
+      <use href="#snow-dots" x="920"/>
+      <use href="#snow-dots" x="1104"/>
+    </g>
     <g id="distant-fir">
       <path d="M0 0 14 35 8 33 23 63 14 60 31 86Q1 97-31 86l17-26-9 3L-8 33l-6 2Z" fill="#9eb3aa"/>
       <path d="M0 0l-15 39 15-6 11 4ZM-8 44l-15 21L0 59l17 5ZM-15 66l-14 21L0 81l24 4Z" fill="#e8efea"/>
@@ -31,7 +38,7 @@
       <path d="M1 11 1 114" stroke="#5f7d73" stroke-width="2" opacity=".28"/>
     </g>
   </defs>
-  <path fill="url(#mist)" d="M0 0h1200v790H0z"/>
+  <path fill="url(#mist) #d9e6e9" d="M0 0h1200v790H0z"/>
   <path d="M0 261Q96 198 188 212t181-21 200 21q129 41 273-1 155-53 358 31v548H0Z" fill="#dae5e5"/>
   <path d="M0 309q163-73 310-31t259-7q148-42 298 10 151 55 333-14v523H0Z" fill="#e8eeea"/>
   <g opacity=".63">
@@ -44,7 +51,7 @@
     <use href="#distant-fir" transform="translate(1058 164) scale(.87)"/>
     <use href="#distant-fir" transform="translate(1182 156) scale(.89)"/>
   </g>
-  <path d="M0 358q121-49 207-15 204 66 363-14 139-72 295-20 213 62 335-12v493H0Z" fill="url(#snow)"/>
+  <path d="M0 358q121-49 207-15 204 66 363-14 139-72 295-20 213 62 335-12v493H0Z" fill="url(#snow) #eff3ef"/>
   <path d="M-32 491q168-135 349-62 86 36 219 29 207-13 319-64 173-72 371-5" fill="none" stroke="#d8e4e2" stroke-width="8" opacity=".58"/>
   <path d="M-30 633q255-99 500-31t762-36m-1263-8q140-31 247-15m700-43q139-42 319-23" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".7"/>
   <use href="#fir" transform="translate(45 200) scale(1.2)"/>
@@ -60,5 +67,12 @@
     <ellipse cx="1108" cy="498" rx="17" ry="3"/>
     <ellipse cx="1030" cy="546" rx="13" ry="3"/>
   </g>
-  <path d="M0 0h1200v680H0z" fill="url(#flakes)" opacity=".66"/>
+  <g opacity=".5148">
+    <use href="#snow-dot-row"/>
+    <use href="#snow-dot-row" y="112"/>
+    <use href="#snow-dot-row" y="224"/>
+    <use href="#snow-dot-row" y="336"/>
+    <use href="#snow-dot-row" y="448"/>
+    <use href="#snow-dot-row" y="560"/>
+  </g>
 </svg>
