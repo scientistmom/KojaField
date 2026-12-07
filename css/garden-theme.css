@@ -72,7 +72,7 @@ html[data-garden-theme="winter"] .daily-sun-sky {
 
 html[data-garden-theme="winter"] .garden-room-field {
   border-color: #c9d5d3;
-  background: #f8f9f5 url("../assets-winter-field.svg?v=2") center top /
+  background: #f8f9f5 url("../assets-winter-field.svg?v=3") center top /
     max(100%, 680px) auto no-repeat;
 }
 

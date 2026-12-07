@@ -1,0 +1,170 @@
+.coding-seed-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2rem;
+  height: 2rem;
+}
+.coding-seed-icon svg { width: 100%; height: auto; }
+
+.garden-choice > .coding-bean-reminder {
+  order: 1;
+  display: inline-flex;
+  align-items: center;
+  align-self: center;
+  gap: .35rem;
+  min-height: 44px;
+  margin: .7rem auto 0;
+  padding: .25rem .65rem;
+  border: 1px solid #aebfa5;
+  border-radius: 999px;
+  background: #f3f6e8;
+  color: #355d50;
+  font-size: .82rem;
+}
+.coding-bean-reminder .coding-seed-icon { width: 1.45rem; height: 1.45rem; }
+
+.coding-bean-guide {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .45rem .75rem;
+  width: fit-content;
+  max-width: min(100%, 31rem);
+  margin: .8rem auto;
+  padding: .55rem .8rem;
+  border: 1px solid #bac8ad;
+  border-radius: 13px;
+  background: #f6f7e9;
+  color: #3a5549;
+  text-align: start;
+}
+.garden-choice > .coding-bean-guide { order: 1; position: relative; z-index: 3; }
+.garden-choice:has(> .coding-bean-guide) > .garden-art { order: 2; }
+.coding-bean-copy { flex: 1 1 12rem; }
+.coding-bean-copy > :is(strong, small) { display: block; }
+.coding-bean-guide .button { margin: 0; }
+
+.garden-room-field .garden-art:is([data-coding-planting], :has(> .coding-trail-plant)) {
+  --coding-lawn-space: 6rem;
+  --coding-lawn-sides: clamp(2.625rem, 8vw, 5.25rem);
+  position: relative;
+  max-width: calc(1000px + 2 * var(--coding-lawn-sides));
+  padding-block-end: var(--coding-lawn-space);
+  padding-inline: var(--coding-lawn-sides);
+}
+
+.coding-trail-overlay {
+  position: absolute;
+  z-index: 4;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 1rem;
+  outline: 1px dashed #426b4f;
+  outline-offset: -2px;
+  background: transparent;
+  cursor: crosshair;
+  touch-action: manipulation;
+}
+.coding-trail-overlay:hover { background: transparent; }
+.coding-trail-overlay:focus-visible { outline: 2px solid #346858; outline-offset: -3px; }
+
+.coding-trail-position {
+  --coding-width: clamp(4.5rem, 10.5vw, 8.3rem);
+  --coding-top: calc(var(--coding-width) * var(--coding-ratio, 2.5) + .4rem);
+  --coding-sides: max(3.9rem, calc(var(--coding-width) / 2 + .4rem));
+  position: absolute;
+  z-index: 2;
+  inset-inline-start: clamp(var(--coding-sides), var(--coding-x, 50%), calc(100% - var(--coding-sides)));
+  inset-block-start: clamp(var(--coding-top), var(--coding-y, 68%), calc(100% - 2.75rem));
+  width: var(--coding-width);
+  translate: -50% -100%;
+  pointer-events: none;
+}
+.coding-trail-art { display: block; width: 100%; }
+.coding-trail-art > svg { display: block; width: 100%; height: auto; overflow: visible; }
+.coding-trail-plant .coding-trail-art > svg,
+.coding-trail-plant .coding-trail-ribbon {
+  pointer-events: auto;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.coding-trail-plant .coding-trail-art > svg { cursor: grab; }
+.coding-trail-plant[data-dragging] { z-index: 5; }
+.coding-trail-plant[data-dragging] .coding-trail-art > svg { cursor: grabbing; }
+.coding-trail-plant .bush-flower { cursor: pointer; }
+.coding-trail-plant .bush-flower:focus-visible { outline: 2px solid #477563; }
+.coding-trail-plant .coding-trail-ribbon {
+  position: absolute;
+  inset: calc(100% - 3px) auto auto 50%;
+  display: grid;
+  grid-template-columns: auto auto;
+  width: max-content;
+  max-width: 7.8rem;
+  min-height: 30px;
+  margin: 0;
+  padding: 4px 15px 4px 10px;
+  translate: -50%;
+  font-size: 11px;
+  text-decoration: none;
+}
+.coding-trail-ribbon:hover,
+.coding-trail-ribbon:focus-visible { background: #fff7da; }
+.coding-trail-ribbon:focus-visible { outline: 2px solid #477563; outline-offset: 3px; }
+
+.coding-trail-tooltip {
+  position: absolute;
+  z-index: 2;
+  inset: auto auto 100% 50%;
+  width: max-content;
+  max-width: min(9rem, var(--coding-width));
+  padding: .25rem .45rem;
+  translate: -50%;
+  border: 1px solid #b9c9b5;
+  border-radius: .4rem;
+  background: #fffdf0;
+  color: #355c50;
+  font-size: .75rem;
+  box-shadow: 0 2px 6px #39564626;
+}
+.coding-trail-pin { z-index: 5; }
+.coding-trail-pin .coding-trail-art { opacity: .78; }
+.coding-trail-marker {
+  position: absolute;
+  inset: auto auto 0 50%;
+  width: 2rem;
+  height: 2rem;
+  translate: -50% 40%;
+  border: 1px solid #5b7e67;
+  border-radius: 50%;
+  background: #f9f4d6;
+  box-shadow: 0 2px 5px #36584738;
+}
+.coding-trail-marker .coding-seed-icon { width: 100%; height: 100%; }
+.coding-trail-confirm {
+  position: absolute;
+  inset: calc(100% + .55rem) auto auto 50%;
+  width: max-content;
+  max-width: 7.6rem;
+  min-height: 35px;
+  padding: 4px 8px;
+  translate: -50%;
+  font-size: .78rem;
+  pointer-events: auto;
+}
+.coding-trail-tab .chapter-tab-example { justify-content: center; }
+
+.coding-trail-plant[data-growing] > .coding-trail-art {
+  animation: coding-trail-grow 820ms cubic-bezier(.25, .65, .45, 1) both;
+  transform-origin: center bottom;
+}
+@keyframes coding-trail-grow {
+  from { transform: scale(.2, .08); opacity: .25; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .coding-trail-plant[data-growing] > .coding-trail-art { animation: none; }
+}
